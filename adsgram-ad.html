@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DexoGram AI — AdsGram</title>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0b0d13;
+      --card-bg: rgba(21, 26, 38, 0.9);
+      --border-glow: rgba(56, 189, 248, 0.25);
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --success: #22c55e;
+      --error: #f87171;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.16), transparent 55%),
+                  radial-gradient(circle at 80% 85%, rgba(99, 102, 241, 0.14), transparent 55%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(56, 189, 248, 0.08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 18px;
+    }
+
+    .spinner-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spinner {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid rgba(148, 163, 184, 0.18);
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-2);
+      animation: spin 0.95s linear infinite;
+    }
+
+    .spinner.done {
+      animation: none;
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .spinner.fail {
+      animation: none;
+      border-color: var(--error);
+      background: rgba(248, 113, 113, 0.14);
+    }
+
+    .center-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .spinner.done + .center-dot {
+      background: var(--success);
+    }
+
+    .spinner.fail + .center-dot {
+      background: var(--error);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .status-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .status-box.success {
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status-box.error {
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      cursor: pointer;
+      display: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn.visible {
+      display: block;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">DEXOGRAM AI • ADSGRAM</div>
+
+    <div class="spinner-wrap">
+      <div id="spinner" class="spinner"></div>
+      <div class="center-dot"></div>
+    </div>
+
+    <h1>Reklama tayyorlanmoqda</h1>
+    <p class="subtitle">
+      DexoGram AI avto-javob tizimini faollashtirish uchun reklamani oxirigacha ko‘ring.
+    </p>
+
+    <div id="statusBox" class="status-box">AdsGram SDK yuklanmoqda...</div>
+
+    <button id="retryBtn" class="btn" type="button" onclick="startAdsGram(true)">
+      Reklamani qayta ko‘rsatish
+    </button>
+
+    <div class="footer-note">Block ID: int-63312</div>
+  </div>
+
+  <script>
+    const BLOCK_ID = "int-63312";
+    let adController = null;
+    let isShowing = false;
+    let rewardSent = false;
+
+    const spinnerEl = document.getElementById("spinner");
+    const statusBoxEl = document.getElementById("statusBox");
+    const retryBtnEl = document.getElementById("retryBtn");
+
+    function setState(mode, message, showRetry) {
+      spinnerEl.classList.remove("done", "fail");
+      statusBoxEl.classList.remove("success", "error");
+
+      if (mode === "done") {
+        spinnerEl.classList.add("done");
+        statusBoxEl.classList.add("success");
+      } else if (mode === "error") {
+        spinnerEl.classList.add("fail");
+        statusBoxEl.classList.add("error");
+      }
+
+      statusBoxEl.textContent = message;
+      if (showRetry) {
+        retryBtnEl.classList.add("visible");
+      } else {
+        retryBtnEl.classList.remove("visible");
+      }
+    }
+
+    function sendRewardToApp() {
+      if (rewardSent) return;
+      rewardSent = true;
+      setState("done", "Reklama to‘liq ko‘rildi! DexoGram AI yoqilmoqda...", false);
+
+      try {
+        if (window.DexoAdBridge && typeof window.DexoAdBridge.onAdRewarded === "function") {
+          window.DexoAdBridge.onAdRewarded();
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === "function") {
+          window.TelegramWebviewProxy.postEvent("ad_rewarded", JSON.stringify({ blockId: BLOCK_ID, done: true }));
+          return;
+        }
+      } catch (_) {}
+
+      window.location.href = "dexogram://ai-reward-done";
+    }
+
+    function sendFailureToApp(reason) {
+      if (rewardSent) return;
+      const text = reason || "Reklama oxirigacha ko‘rilmadi";
+      setState("error", text, true);
+
+      try {
+        if (window.DexoAdBridge && typeof window.DexoAdBridge.onAdFailed === "function") {
+          window.DexoAdBridge.onAdFailed(text);
+        }
+      } catch (_) {}
+
+      try {
+        if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === "function") {
+          window.TelegramWebviewProxy.postEvent("ad_failed", JSON.stringify({ blockId: BLOCK_ID, reason: text }));
+        }
+      } catch (_) {}
+    }
+
+    function ensureController() {
+      if (adController) return adController;
+      if (window.Adsgram && typeof window.Adsgram.init === "function") {
+        adController = window.Adsgram.init({ blockId: BLOCK_ID });
+        return adController;
+      }
+      return null;
+    }
+
+    function startAdsGram(isRetry, attempt) {
+      attempt = attempt || 0;
+      if (isShowing && !isRetry) return;
+
+      if (isRetry) {
+        rewardSent = false;
+        isShowing = false;
+      }
+
+      const controller = ensureController();
+      if (!controller) {
+        if (attempt < 30) {
+          setState("loading", "AdsGram SDK kutilmoqda...", false);
+          setTimeout(function () {
+            startAdsGram(false, attempt + 1);
+          }, 200);
+          return;
+        }
+        sendFailureToApp("AdsGram SDK yuklanmadi");
+        return;
+      }
+
+      isShowing = true;
+      setState("loading", "Reklama ochilmoqda...", false);
+
+      controller.show()
+        .then(function (result) {
+          isShowing = false;
+          const isCompleted = Boolean(result && result.done === true && !result.error);
+          if (isCompleted) {
+            sendRewardToApp();
+          } else {
+            const desc = (result && result.description) ? result.description : "Reklama oxirigacha ko‘rilmadi";
+            sendFailureToApp(desc);
+          }
+        })
+        .catch(function (result) {
+          isShowing = false;
+          const desc = (result && result.description)
+            ? result.description
+            : (typeof result === "string" ? result : "Reklama ko‘rsatishda xatolik yuz berdi");
+          sendFailureToApp(desc);
+        });
+    }
+
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        startAdsGram(false, 0);
+      }, 250);
+    });
+  </script>
+</body>
+</html>
