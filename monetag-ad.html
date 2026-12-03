@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DexoGram AI — Reklama</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: #141416;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      max-width: 360px;
+      width: 100%;
+      background: #1e1e22;
+      border-radius: 16px;
+      padding: 24px 18px;
+    }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .status {
+      font-size: 14px;
+      color: #b0b3b8;
+      line-height: 1.45;
+    }
+  </style>
+
+  <!-- Monetag SDK skripti (kerak bo'lsa o'z skript manzilingizga almashtiring) -->
+  <script src="https://libtl.com/sdk.js" data-zone="12408464" data-sdk="show_12408464"></script>
+</head>
+<body>
+  <div class="box">
+    <div class="title">DexoGram AI</div>
+    <div id="status" class="status">Reklama yuklanmoqda, iltimos kuting...</div>
+  </div>
+
+  <script>
+    function setStatus(text) {
+      var el = document.getElementById("status");
+      if (el) el.textContent = text;
+    }
+
+    function notifyRewarded() {
+      setStatus("Reklama ko'rildi! DexoGram AI yoqilmoqda...");
+      if (window.DexoAdBridge && typeof window.DexoAdBridge.onAdRewarded === "function") {
+        window.DexoAdBridge.onAdRewarded();
+        return;
+      }
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === "function") {
+        window.TelegramWebviewProxy.postEvent("ad_rewarded", "{}");
+        return;
+      }
+      window.location.href = "dexogram://ai-reward-done";
+    }
+
+    function notifyFailed(reason) {
+      setStatus("Reklama oxirigacha ko'rilmadi yoki yuklanmadi.");
+      if (window.DexoAdBridge && typeof window.DexoAdBridge.onAdFailed === "function") {
+        window.DexoAdBridge.onAdFailed(reason || "closed_or_failed");
+        return;
+      }
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === "function") {
+        window.TelegramWebviewProxy.postEvent("ad_failed", JSON.stringify({ reason: reason || "failed" }));
+      }
+    }
+
+    function runRewardedAd(attempt) {
+      attempt = attempt || 0;
+      if (typeof window.show_12408464 === "function") {
+        window.show_12408464()
+          .then(function () {
+            notifyRewarded();
+          })
+          .catch(function (err) {
+            notifyFailed(err ? String(err) : "closed_or_failed");
+          });
+      } else if (attempt < 25) {
+        setTimeout(function () {
+          runRewardedAd(attempt + 1);
+        }, 200);
+      } else {
+        notifyFailed("sdk_not_loaded");
+      }
+    }
+
+    window.addEventListener("load", function () {
+      runRewardedAd(0);
+    });
+  </script>
+</body>
+</html>
